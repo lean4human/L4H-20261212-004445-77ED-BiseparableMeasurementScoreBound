@@ -24,6 +24,30 @@
           "value": "若结论成立，只需知道平均得分和各方输出系统的维数，即可为具有真正多体纠缠的测量算符个数给出定量下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero threshold gives the probability bound, the full count gives the reciprocal of the local dimension, and two parties reduce to ordinary separability. Output dimension one would give only the normalized score of one.",
+        "correspondence": {
+          "conclusion": "The score is at most the total label count less the threshold plus the threshold divided by the local dimension, all divided by the total label count.",
+          "correspondence": "Tensor basis labels, rectangular Kraus matrices and positive sums across cuts give the source objects. Strict violation gives the complementary count by contraposition.",
+          "definitions": "The Scenario defines the local channels, measurement, winning label and score. Combining the state biseparability definition with the positive effect decomposition gives the effect cone.",
+          "hypotheses": "At least two parties and output levels, arbitrary local input dimensions, a shared density state, local channels, and a joint measurement with at least the specified number of biseparable effects are admitted.",
+          "reviewer": "site-review-u4BKXBU6azAhNrZDGU6GX7yHtmoTEsTew2AEJRiU3t4",
+          "scope": "The target covers the first Conclusion question. Appendix C separately asks for attainment at exact counts of fully separable effects.",
+          "source_statement": "The first open question in the Conclusion on PDF page four asks whether the bound of Equation Ten extends to biseparable measurement operators."
+        },
+        "dependencies": "The correspondence uses finite dimensional Kraus representation, tensor products of positive operators, trace cyclicity, finite complementary counts and trace norm continuity for arbitrary input spaces.",
+        "domains": "The domain uses finite modular input labels and common finite output dimension. The target ranges over positive finite input dimensions, which suffice for arbitrary trace class inputs by trace norm approximation.",
+        "evidence": {
+          "audit_sha256": "2d6321578df4a85d72793b412c526b280b461a9587dbd8ada22be5eb22e15a63",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aab4bf5663a1c13529f779cb8cd16ef411d1d6a3d2411a55f460f7a9f68115e4"
+        },
+        "nonvacuity": "A product basis input state, local constant preparation channels and computational basis projectors give an admissible strategy with every outcome biseparable at any allowed tuple.",
+        "preparer": "site-publication-40cd4667ce7f3f426a1b54085d198b00361a9ff0",
+        "reviewer": "site-review-u4BKXBU6azAhNrZDGU6GX7yHtmoTEsTew2AEJRiU3t4",
+        "source_sha256": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10",
+        "target_digest": "8898959eef5dd23539080595ae0c3eee6f61427b7be0e34aa50409967a024a8f"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -38,7 +62,7 @@
         "revision": "40cd4667ce7f3f426a1b54085d198b00361a9ff0",
         "sha256": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8898959eef5dd23539080595ae0c3eee6f61427b7be0e34aa50409967a024a8f"
     }
   }

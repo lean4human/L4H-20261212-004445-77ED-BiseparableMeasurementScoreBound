@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the game defined below, is it true that for every $n,d\\ge 2$, every integer $0\\le k\\le d^n$, and every allowed strategy,",
+      "id": "parameters",
+      "lean_fragment": "  exact ∀ n d k : ℕ, (hn : 2 ≤ n) → (hd : 2 ≤ d) → k ≤ d ^ n →\n    letI : NeZero n := NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hn)\n    letI : NeZero d := NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hd)\n    let Output := Fin n → ZMod d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are $n$ parties with arbitrary positive local input dimensions $h_1,\\dots,h_n$. The shared state $\\rho$ is positive semidefinite with trace one on $\\bigotimes_{i=1}^n\\mathbb C^{h_i}$.",
+      "id": "shared-state",
+      "lean_fragment": "    ∀ (h : Fin n → ℕ), (∀ i, 0 < h i) →\n      let Input := (i : Fin n) → Fin (h i)\n      letI : Fintype Input := inferInstanceAs (Fintype ((i : Fin n) → Fin (h i)))\n      letI : DecidableEq Input := Classical.decEq Input\n      ∀ (ρ : Matrix Input Input ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each party $i$ receives independent uniform inputs $x_i,y_i\\in\\mathbb Z/d\\mathbb Z$ and applies an arbitrary completely positive trace-preserving map $\\mathcal T^{(i)}_{x_i,y_i}$ from its input system to a $d$-dimensional system, using only its own inputs.",
+      "id": "local-channels",
+      "lean_fragment": "      ∀ (ρ : Matrix Input Input ℂ)\n        (r : Fin n → ZMod d → ZMod d → ℕ)\n        (K : (i : Fin n) → (a b : ZMod d) →\n          Fin (r i a b) → Matrix (ZMod d) (Fin (h i)) ℂ)\n        (M : Output → Matrix Output Output ℂ),\n        let encoded (x y : Output) : Matrix Output Output ℂ :=\n          Finset.univ.sum fun q : (i : Fin n) → Fin (r i (x i) (y i)) =>\n            let jointK : Matrix Output Input ℂ :=\n              fun u v => Finset.univ.prod fun i : Fin n => K i (x i) (y i) (q i) (u i) (v i)\n            jointK * ρ * jointK.conjTranspose\n        positive Input ρ → Matrix.trace ρ = 1 →\n        (∀ i a b, (Finset.univ.sum fun t : Fin (r i a b) =>\n          (K i a b t).conjTranspose * K i a b t) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The receiver performs an arbitrary positive operator-valued measure $\\{M_b\\}_{b\\in(\\mathbb Z/d\\mathbb Z)^n}$ on $(\\mathbb C^d)^{\\otimes n}$, with $M_b\\succeq0$ and $\\sum_b M_b=I$.",
+      "id": "measurement",
+      "lean_fragment": "        (∀ b, positive Output (M b)) → (Finset.univ.sum M) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The winning outcome $C(x,y)$ satisfies $C_1(x,y)=\\sum_{i=1}^n x_i$ and $C_j(x,y)=y_j-y_1$ for $2\\le j\\le n$, with all arithmetic modulo $d$.",
+      "id": "winning-outcome",
+      "lean_fragment": "    let winningOutcome (x y : Output) : Output :=\n      fun j => if j = 0 then Finset.univ.sum x else y j - y 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The score is the uniform average winning probability\n$$\n\\mathcal A_{n,d}\n =\\frac{1}{d^{2n}}\\sum_{x,y\\in(\\mathbb Z/d\\mathbb Z)^n}\n \\operatorname{tr}\\!\\left[\n \\left(\\bigotimes_{i=1}^n\\mathcal T^{(i)}_{x_i,y_i}\\right)(\\rho)\\,M_{C(x,y)}\n \\right].\n$$",
+      "id": "average-score",
+      "lean_fragment": "        (Finset.univ.sum fun x : Output =>\n          Finset.univ.sum fun y : Output =>\n            (Matrix.trace (encoded x y * M (winningOutcome x y))).re) / (d : ℝ) ^ (2 * n) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An outcome operator is biseparable if it is a finite sum $M_b=\\sum_{\\ell=1}^L P_\\ell\\otimes Q_\\ell$, where each $\\varnothing\\ne S_\\ell\\subsetneq\\{1,\\dots,n\\}$ determines a bipartition, and $P_\\ell$ and $Q_\\ell$ are positive semidefinite operators on the output factors in $S_\\ell$ and its complement, respectively. Products are identified with operators on the full output space by reordering the tensor factors. The bipartition may vary with the summand and outcome. Genuine multipartite entanglement of an outcome operator means failure of this decomposition.",
+      "id": "biseparable-effect",
+      "lean_fragment": "    let biseparable (effect : Matrix Output Output ℂ) : Prop :=\n      ∃ (count : ℕ) (cut : Fin count → Finset (Fin n))\n        (left : (t : Fin count) →\n          Matrix ({i : Fin n // i ∈ cut t} → ZMod d) ({i : Fin n // i ∈ cut t} → ZMod d) ℂ)\n        (right : (t : Fin count) →\n          Matrix ({i : Fin n // i ∉ cut t} → ZMod d) ({i : Fin n // i ∉ cut t} → ZMod d) ℂ),\n        (∀ t, (cut t).Nonempty ∧ (∃ i : Fin n, i ∉ cut t) ∧\n          positive _ (left t) ∧ positive _ (right t)) ∧\n        ∀ u v : Output, effect u v =\n          Finset.univ.sum fun t : Fin count =>\n            left t (fun i => u i.val) (fun i => v i.val) *\n              right t (fun i => u i.val) (fun i => v i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if at least $k$ outcome operators $M_b$ are biseparable, then\n$$\n\\mathcal A_{n,d}\\le \\frac{d^n-k+k/d}{d^n}\\,?\n$$",
+      "id": "upper-bound",
+      "lean_fragment": "        k ≤ (Finset.univ.filter fun b : Output => biseparable (M b)).card →\n        (Finset.univ.sum fun x : Output =>\n          Finset.univ.sum fun y : Output =>\n            (Matrix.trace (encoded x y * M (winningOutcome x y))).re) / (d : ℝ) ^ (2 * n) ≤\n          ((d : ℝ) ^ n - (k : ℝ) + (k : ℝ) / (d : ℝ)) / (d : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive answer would imply that any strategy scoring strictly above this threshold uses at least $d^n-k+1$ genuinely multipartite entangled outcome operators.",
+      "id": "entanglement-count",
+      "lean_fragment": "        k ≤ (Finset.univ.filter fun b : Output => biseparable (M b)).card →\n        (Finset.univ.sum fun x : Output =>\n          Finset.univ.sum fun y : Output =>\n            (Matrix.trace (encoded x y * M (winningOutcome x y))).re) / (d : ℝ) ^ (2 * n) ≤\n          ((d : ℝ) ^ n - (k : ℝ) + (k : ℝ) / (d : ℝ)) / (d : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If arbitrary input dimensions include infinite-dimensional input spaces, local finite-dimensional compressions of trace-class shared states and continuity of the score give the same bound from the finite-dimensional formulation.",
+      "id": "input-compression",
+      "lean_fragment": "    ∀ (h : Fin n → ℕ), (∀ i, 0 < h i) →\n      let Input := (i : Fin n) → Fin (h i)\n      letI : Fintype Input := inferInstanceAs (Fintype ((i : Fin n) → Fin (h i)))\n      letI : DecidableEq Input := Classical.decEq Input\n      ∀ (ρ : Matrix Input Input ℂ)\n        (r : Fin n → ZMod d → ZMod d → ℕ)\n        (K : (i : Fin n) → (a b : ZMod d) →\n          Fin (r i a b) → Matrix (ZMod d) (Fin (h i)) ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40cd4667ce7f3f426a1b54085d198b00361a9ff0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the original question as a uniform upper bound over admissible shared states, local channels and joint measurements with at least the specified number of biseparable effects.",
+      "credit": "Armin Tavakoli, Alastair A. Abbott, Marc-Olivier Renou, Nicolas Gisin and Nicolas Brunner posed this question in the Conclusion of their first preprint. They proved the fully separable bound in Result Two and Appendix B.",
+      "motivation": "An affirmative answer would use an observed average winning score and the common local output dimension to give a lower bound on the number of outcome operators with genuine multipartite entanglement.",
+      "statement": "In the game defined below, is it true that for every $n,d\\ge 2$, every integer $0\\le k\\le d^n$, and every allowed strategy, if at least $k$ outcome operators $M_b$ are biseparable, then\n$$\n\\mathcal A_{n,d}\\le \\frac{d^n-k+k/d}{d^n}\\,?\n$$\nA positive answer would imply that any strategy scoring strictly above this threshold uses at least $d^n-k+1$ genuinely multipartite entangled outcome operators.",
+      "title": "Tavakoli et al.’s question on the score bound with biseparable measurement operators"
+    },
+    "zh": {
+      "contribution": "冻结命题询问任意共享态、仅依赖本方输入的局部信道及联合测量的统一得分上界，假设二可分测量算符至少达到指定数量。",
+      "credit": "阿明·塔瓦科利、阿拉斯泰尔·阿博特、马克-奥利维耶·勒努、尼古拉·日桑和尼古拉·布伦纳在预印本首版的结论中提出此问，并在结果二及附录 B 证明了全可分测量算符的得分上界。",
+      "motivation": "若上界成立，实验观测到的平均获胜得分连同公共局部输出维数，即可给出具有真正多体纠缠的测量算符个数的下界。",
+      "statement": "在下述游戏中，对任意 $n,d\\ge 2$、任意整数 $0\\le k\\le d^n$ 和任意允许的策略，若至少有 $k$ 个输出所对应的测量算符 $M_b$ 是二可分的，是否必有\n$$\n\\mathcal A_{n,d}\\le \\frac{d^n-k+k/d}{d^n}\\,?\n$$\n若答案为是，则任何得分严格超过该阈值的策略都至少使用了 $d^n-k+1$ 个具有真正多体纠缠的测量算符。",
+      "title": "塔瓦科利等人关于二可分测量算符得分上界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound",
+  "review_scope": {
+    "boundary_cases": "Zero threshold gives the probability bound, the full count gives the reciprocal of the local dimension, and two parties reduce to ordinary separability. Output dimension one would give only the normalized score of one.",
+    "correspondence": {
+      "conclusion": "The score is at most the total label count less the threshold plus the threshold divided by the local dimension, all divided by the total label count.",
+      "correspondence": "Tensor basis labels, rectangular Kraus matrices and positive sums across cuts give the source objects. Strict violation gives the complementary count by contraposition.",
+      "definitions": "The Scenario defines the local channels, measurement, winning label and score. Combining the state biseparability definition with the positive effect decomposition gives the effect cone.",
+      "hypotheses": "At least two parties and output levels, arbitrary local input dimensions, a shared density state, local channels, and a joint measurement with at least the specified number of biseparable effects are admitted.",
+      "reviewer": "site-review-u4BKXBU6azAhNrZDGU6GX7yHtmoTEsTew2AEJRiU3t4",
+      "scope": "The target covers the first Conclusion question. Appendix C separately asks for attainment at exact counts of fully separable effects.",
+      "source_statement": "The first open question in the Conclusion on PDF page four asks whether the bound of Equation Ten extends to biseparable measurement operators."
+    },
+    "dependencies": "The correspondence uses finite dimensional Kraus representation, tensor products of positive operators, trace cyclicity, finite complementary counts and trace norm continuity for arbitrary input spaces.",
+    "domains": "The domain uses finite modular input labels and common finite output dimension. The target ranges over positive finite input dimensions, which suffice for arbitrary trace class inputs by trace norm approximation.",
+    "nonvacuity": "A product basis input state, local constant preparation channels and computational basis projectors give an admissible strategy with every outcome biseparable at any allowed tuple.",
+    "preparer": "site-publication-40cd4667ce7f3f426a1b54085d198b00361a9ff0",
+    "reviewer": "site-review-u4BKXBU6azAhNrZDGU6GX7yHtmoTEsTew2AEJRiU3t4",
+    "source_sha256": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10",
+    "target_digest": "8898959eef5dd23539080595ae0c3eee6f61427b7be0e34aa50409967a024a8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Alastair A. Abbott",
+      "Marc-Olivier Renou",
+      "Nicolas Gisin",
+      "Nicolas Brunner"
+    ],
+    "locator": "PDF page four, the first open question in the Conclusion, referring to Equation Ten in Result Two.",
+    "path": "README.md",
+    "prior_credit": "Tavakoli, Abbott, Renou, Gisin and Brunner proved the score bound for fully separable outcome operators in Result Two and Appendix B. They posed the extension to biseparable outcome operators in the Conclusion.",
+    "revision": "40cd4667ce7f3f426a1b54085d198b00361a9ff0",
+    "sha256": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10"
+  },
+  "source_digest": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10",
+  "sources": {
+    "README.md": {
+      "sha256": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ n d k : ℕ, (hn : 2 ≤ n) → (hd : 2 ≤ d) → k ≤ d ^ n →\n    letI : NeZero n := NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hn)\n    letI : NeZero d := NeZero.of_pos (lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) hd)\n    let Output := Fin n → ZMod d\n    letI : Fintype Output := inferInstanceAs (Fintype (Fin n → ZMod d))\n    letI : DecidableEq Output := Classical.decEq Output\n    let positive (ι : Type) [Fintype ι] (a : Matrix ι ι ℂ) : Prop :=\n      a.conjTranspose = a ∧\n        ∀ v : ι → ℂ,\n          0 ≤ (Finset.univ.sum fun i : ι =>\n            Finset.univ.sum fun j : ι => star (v i) * a i j * v j).re\n    let biseparable (effect : Matrix Output Output ℂ) : Prop :=\n      ∃ (count : ℕ) (cut : Fin count → Finset (Fin n))\n        (left : (t : Fin count) →\n          Matrix ({i : Fin n // i ∈ cut t} → ZMod d) ({i : Fin n // i ∈ cut t} → ZMod d) ℂ)\n        (right : (t : Fin count) →\n          Matrix ({i : Fin n // i ∉ cut t} → ZMod d) ({i : Fin n // i ∉ cut t} → ZMod d) ℂ),\n        (∀ t, (cut t).Nonempty ∧ (∃ i : Fin n, i ∉ cut t) ∧\n          positive _ (left t) ∧ positive _ (right t)) ∧\n        ∀ u v : Output, effect u v =\n          Finset.univ.sum fun t : Fin count =>\n            left t (fun i => u i.val) (fun i => v i.val) *\n              right t (fun i => u i.val) (fun i => v i.val)\n    let winningOutcome (x y : Output) : Output :=\n      fun j => if j = 0 then Finset.univ.sum x else y j - y 0\n    ∀ (h : Fin n → ℕ), (∀ i, 0 < h i) →\n      let Input := (i : Fin n) → Fin (h i)\n      letI : Fintype Input := inferInstanceAs (Fintype ((i : Fin n) → Fin (h i)))\n      letI : DecidableEq Input := Classical.decEq Input\n      ∀ (ρ : Matrix Input Input ℂ)\n        (r : Fin n → ZMod d → ZMod d → ℕ)\n        (K : (i : Fin n) → (a b : ZMod d) →\n          Fin (r i a b) → Matrix (ZMod d) (Fin (h i)) ℂ)\n        (M : Output → Matrix Output Output ℂ),\n        let encoded (x y : Output) : Matrix Output Output ℂ :=\n          Finset.univ.sum fun q : (i : Fin n) → Fin (r i (x i) (y i)) =>\n            let jointK : Matrix Output Input ℂ :=\n              fun u v => Finset.univ.prod fun i : Fin n => K i (x i) (y i) (q i) (u i) (v i)\n            jointK * ρ * jointK.conjTranspose\n        positive Input ρ → Matrix.trace ρ = 1 →\n        (∀ i a b, (Finset.univ.sum fun t : Fin (r i a b) =>\n          (K i a b t).conjTranspose * K i a b t) = 1) →\n        (∀ b, positive Output (M b)) → (Finset.univ.sum M) = 1 →\n        k ≤ (Finset.univ.filter fun b : Output => biseparable (M b)).card →\n        (Finset.univ.sum fun x : Output =>\n          Finset.univ.sum fun y : Output =>\n            (Matrix.trace (encoded x y * M (winningOutcome x y))).re) / (d : ℝ) ^ (2 * n) ≤\n          ((d : ℝ) ^ n - (k : ℝ) + (k : ℝ) / (d : ℝ)) / (d : ℝ) ^ n\n",
+    "state": "preparing",
+    "target_digest": "8898959eef5dd23539080595ae0c3eee6f61427b7be0e34aa50409967a024a8f"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "两个边界计数分别给出概率上界一和局部输出维数的倒数，论文讨论了后一个边界。",
+      "clause": "parameters",
+      "conclusion": "每个允许的参数三元组都对应一个对全部合格策略成立的待证得分界。",
+      "definitions": "输出串是从参与方索引到模公共输出维数的剩余类的函数，其总数是局部维数的参与方数次幂。",
+      "dependencies": "模数正性使模运算有预期含义，并给出有限的局部输入和输出标签。",
+      "hypotheses": "参与方数和公共输出维数至少为二，计数阈值介于零和全部标签数之间，两个端点均允许。",
+      "nonvacuity": "两方和二维已是允许的参数，任一允许参数也可使用各输出基投影作为有效测量。",
+      "quantifiers": "对所有自然数参与方数、公共输出维数和计数阈值量化，每个参数三元组再量化全部策略。",
+      "scope_and_credit": "范围承接第四页结果二和结论第一问。自然数类型同时落实阈值为整数且非负。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一维输入因子仍允许，且每方无论输入维数如何都输出同一指定局部维数。",
+      "clause": "shared-state",
+      "conclusion": "待证界适用于任意这样的共享态，包括跨参与方的纠缠态。",
+      "definitions": "输入基按各局部有限基的依赖乘积编号，矩阵正性由自伴性和二次型非负表达。",
+      "dependencies": "密度算符的二次型和迹在同一有限复数矩阵空间内计算。",
+      "hypotheses": "所有输入维数均为正，且共同输入空间上的共享矩阵半正定并且迹等于一。",
+      "nonvacuity": "任意合法维数组合下，局部基向量张量积的秩一投影是迹一的半正定矩阵。",
+      "quantifiers": "对每一方分别任取一个正的输入维数，并对张量积上的所有共享密度算符量化。",
+      "scope_and_credit": "第二页场景让共享态具有任意输入维数。结果一中的二可分态是另一项关于状态的定理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输入维数为正时，空 Kraus 族的伴随乘积和为零，无法通过保迹条件。",
+      "clause": "local-channels",
+      "conclusion": "联合编码对所有 Kraus 指标组合求和，各组合用局部矩阵的张量积作用于共享态。",
+      "definitions": "矩形 Kraus 矩阵的共轭作用之和给出完全正映射，伴随乘积之和为输入恒等矩阵即保迹。",
+      "dependencies": "矩阵元逐方相乘实现张量积，联合 Kraus 求和和伴随共轭还原式一中的局部张量信道。",
+      "hypotheses": "只允许信道依赖本方两项输入，Kraus 矩阵从该方输入维数映射到指定的公共输出维数。",
+      "nonvacuity": "将所有输入送到固定输出基向量的准备信道，可由每个输入基向量对应一个 Kraus 算符实现。",
+      "quantifiers": "每方对其每对局部输入都可选择任意有限 Kraus 族，族的大小依赖参与方和该对输入。",
+      "scope_and_credit": "第二页场景允许任意局部完全正保迹映射，第八页附录 B 明确允许输入和输出维数不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零效应合法，并仍计为一个标签。恒等和与各项正性也保证每项小于等于恒等矩阵。",
+      "clause": "measurement",
+      "conclusion": "对应获胜标签的效应与编码态构成该输入对的获胜概率。",
+      "definitions": "每个效应是在局部输出空间张量积上的矩阵，正性沿用自伴及二次型的定义。",
+      "dependencies": "标号及算符作用空间来自同一个有限输出指标类型，半正定条件使用同一矩阵基。",
+      "hypotheses": "所有按输出串标记的效应均半正定，且所有效应之和等于输出空间恒等矩阵。",
+      "nonvacuity": "所有计算基投影按基标签排列后，给出覆盖所有允许维数的有效测量。",
+      "quantifiers": "对以全部输出串为标签的任意联合测量量化，测量在所有输入对之间共用。",
+      "scope_and_credit": "第二页场景和第四页结果二固定联合测量条件。第一问改变的是参与计数的可分性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两方情形恰有一个求和坐标和一个取差坐标，公式自然退化到论文的两方游戏。",
+      "clause": "winning-outcome",
+      "conclusion": "首坐标为第一输入串各分量之和，其余坐标为本方第二输入减第一方第二输入。",
+      "definitions": "模运算在剩余类类型内进行，Lean 的零号坐标对应论文第一方。",
+      "dependencies": "函数值按参与方索引取分支，求和和差分均通过模数为公共输出维数的类型实现。",
+      "hypotheses": "所有输入标签都来自同一剩余类类型，且允许范围内总有一个首坐标和至少一个后续坐标。",
+      "nonvacuity": "每个输入对都给出一个合法获胜标签，因为加法和减法仍返回同一剩余类。",
+      "quantifiers": "对每一对完整输入串，获胜函数唯一指定整个输出串的所有坐标。",
+      "scope_and_credit": "第二页式二给出同样的首坐标及后续坐标规则，验证了取差方向和基准方。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许范围内分母恒正。两个半正定矩阵乘积的迹由自伴性和迹循环性知为实数。",
+      "clause": "average-score",
+      "conclusion": "以局部维数的两倍参与方数次幂为分母，对全部输入对作均匀平均。",
+      "definitions": "单项是编码密度矩阵乘相应获胜效应所得迹的实部，表示条件获胜概率。",
+      "dependencies": "联合编码公式、矩阵迹、输出串的有限基数和两组均匀输入共同确定得分。",
+      "hypotheses": "编码态来自局部完全正保迹信道，且获胜效应来自一个正且和为恒等的测量。",
+      "nonvacuity": "任一有效策略都能评估全部求和项，某些获胜标签的效应可以为零。",
+      "quantifiers": "两重有限求和遍历全部第一输入串和第二输入串，以相同权重累加。",
+      "scope_and_credit": "第二页式一给出迹概率，式三给出平均分，均沿用于第四页结果二和结论第一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零效应允许空和。两方只有一种无序二分，因此二可分与全可分一致。",
+      "clause": "biseparable-effect",
+      "conclusion": "存在该分解的效应计为二可分，拒绝该分解的效应按题意具有真正多体纠缠。",
+      "definitions": "每项的两个半正定矩阵分别定义在切分集合和补集的输出因子上，矩阵元乘积实现张量积。",
+      "dependencies": "非零正效应按迹归一成为状态，再把迹和混合权重吸收进半正定因子可还原效应分解。",
+      "hypotheses": "二分两侧均须非空，所有项的张量积之和必须逐项重构原效应矩阵。",
+      "nonvacuity": "输出恒等矩阵以及计算基的积投影，都可沿任一非平凡二分写成单项半正定积。",
+      "quantifiers": "每个效应独立存在有限项数及分解。每一项可以自行选择一个不同的非平凡二分。",
+      "scope_and_credit": "第二页给出状态的混合二分定义，第四页的算符分解约定以及结论第一问确定其效应版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值为零时右端为一，阈值为全部标签时右端为局部输出维数的倒数。",
+      "clause": "upper-bound",
+      "conclusion": "待证得分小于等于总标签数减阈值加阈值除以局部维数，再整体除以总标签数。",
+      "definitions": "筛选后的有限集合对每个合格输出标签计一次，分母为全部标签数。",
+      "dependencies": "得分平均、计数基数和实数强制转换共同落实式十的数值和不等式方向。",
+      "hypotheses": "计数前提是阈值不超过二可分效应标签的基数，允许实际数量严格超过阈值。",
+      "nonvacuity": "计算基投影使每个效应都二可分，因而每个允许阈值均有满足前提的策略。",
+      "quantifiers": "对所有允许的参数及全部合格策略，二可分效应的个数达到阈值时须满足相应上界。",
+      "scope_and_credit": "结果二及附录 B 证明全可分情形。第一问由五位原作者提出，要求推广到二可分情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值为零时严格超界不可能。阈值为总数时严格超界推出至少有一个真正多体纠缠效应。",
+      "clause": "entanglement-count",
+      "conclusion": "由逆否可得二可分个数严格小于阈值，故补集至少为总数减阈值再加一。",
+      "definitions": "真正多体纠缠在固定有限输出集合中正是二可分性的补集。",
+      "dependencies": "整数计数中的严格不等式产生加一项，取补集时保持总标签数固定。",
+      "hypotheses": "所述推论以待证上界成立并且观测得分严格大于对应阈值为前提。",
+      "nonvacuity": "推论为条件命题，没有附带要求每个阈值均存在严格超界的策略。",
+      "quantifiers": "对每个允许阈值和每个得分严格越界的策略，给出真正多体纠缠效应的最少个数。",
+      "scope_and_credit": "原作者在第一问的后半句明确提出这个计数目的，其所需数学内容已由上界的逆否覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "压缩前迹为一，近似序列最终具有正迹，故归一化有定义。",
+      "clause": "input-compression",
+      "conclusion": "迹范数收敛使各个获胜概率收敛，有限和取平均后仍满足同一非严格不等式。",
+      "definitions": "局部有限秩正交投影的张量积可压缩迹类态，并在归一化后获得有限维密度矩阵。",
+      "dependencies": "用到迹类态的局部有限维近似和信道的迹范数连续性，这些解释有限维 Lean 目标与任意维数的对应。",
+      "hypotheses": "经各局部等距包含限制原信道可保持完全正和保迹，输出效应及二可分计数不变。",
+      "nonvacuity": "有限个简单张量的线性组合稠密，结合有限秩算符近似可使联合态的压缩在迹范数下收敛。",
+      "quantifiers": "有限维形式对每方的每个正输入维数全称量化，输出维数和测度固定不随压缩改变。",
+      "scope_and_credit": "第二页给出任意输入维数，第八页区分输入与输出维数。冻结原稿记录无限维解释的压缩约定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aab4bf5663a1c13529f779cb8cd16ef411d1d6a3d2411a55f460f7a9f68115e4",
+  "repository": "lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound",
+  "reviewer_operation": "site-review-u4BKXBU6azAhNrZDGU6GX7yHtmoTEsTew2AEJRiU3t4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first Conclusion question imports Result Two and changes which effects count toward the threshold. The audit covers parameters, the shared state, arbitrary local channels, the measurement, the modular winning outcome, the uniform score, the positive sum across cuts, the upper bound and its counting consequence. It accounts for the finite input dimension representation through compression. The separately posed Appendix C attainment question has its own source coordinate.",
+  "source_digest": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10",
+  "target_id": "proposition"
+}
