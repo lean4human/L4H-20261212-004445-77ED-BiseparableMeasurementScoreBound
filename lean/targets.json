@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the game defined below, is it true that for every $n,d\\ge 2$, every integer $0\\le k\\le d^n$, and every allowed strategy, if at least $k$ outcome operators $M_b$ are biseparable, then\n$$\n\\mathcal A_{n,d}\\le \\frac{d^n-k+k/d}{d^n}\\,?\n$$\nA positive answer would imply that any strategy scoring strictly above this threshold uses at least $d^n-k+1$ genuinely multipartite entangled outcome operators.",
+          "title": "Tavakoli et al.’s question on the score bound with biseparable measurement operators",
+          "value": "An affirmative answer would give a quantitative witness for the number of outcome operators with genuine multipartite entanglement from the average score and the local output dimension."
+        },
+        "zh": {
+          "statement": "在下述游戏中，对任意 $n,d\\ge 2$、任意整数 $0\\le k\\le d^n$ 和任意允许的策略，若至少有 $k$ 个输出所对应的测量算符 $M_b$ 是二可分的，是否必有\n$$\n\\mathcal A_{n,d}\\le \\frac{d^n-k+k/d}{d^n}\\,?\n$$\n若答案为是，则任何得分严格超过该阈值的策略都至少使用了 $d^n-k+1$ 个具有真正多体纠缠的测量算符。",
+          "title": "塔瓦科利等人关于二可分测量算符得分上界的问题",
+          "value": "若结论成立，只需知道平均得分和各方输出系统的维数，即可为具有真正多体纠缠的测量算符个数给出定量下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Alastair A. Abbott",
+          "Marc-Olivier Renou",
+          "Nicolas Gisin",
+          "Nicolas Brunner"
+        ],
+        "locator": "PDF page four, the first open question in the Conclusion, referring to Equation Ten in Result Two.",
+        "path": "README.md",
+        "prior_credit": "Tavakoli, Abbott, Renou, Gisin and Brunner proved the score bound for fully separable outcome operators in Result Two and Appendix B. They posed the extension to biseparable outcome operators in the Conclusion.",
+        "revision": "40cd4667ce7f3f426a1b54085d198b00361a9ff0",
+        "sha256": "6a94912323da038fbffd1a9011b3945dfb11c7e0b44eb1bd183ffe3d0726da10"
+      },
+      "state": "preparing",
+      "target_digest": "8898959eef5dd23539080595ae0c3eee6f61427b7be0e34aa50409967a024a8f"
+    }
+  }
 }
