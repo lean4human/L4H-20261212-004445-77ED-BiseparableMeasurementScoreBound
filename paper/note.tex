@@ -1,0 +1,328 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counting genuinely multipartite entangled outcomes in a quantum communication game},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum measurements; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Counting genuinely multipartite entangled outcomes\\ in a quantum communication game}
+\author{Haobo Ma\\\small ORCID 0009-0008-4944-977X
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many outcomes of a joint measurement must be genuinely multipartite
+entangled to explain a given score? We answer question~I in the
+Conclusion of Tavakoli, Abbott, Renou, Gisin and Brunner. With $n$
+senders of $d$-dimensional messages, the presence of at least $k$
+biseparable effects bounds the score by
+$1-k(d-1)/d^{n+1}$. The bipartition may change even between terms in
+one effect. We prove a linear inequality for the contribution of a
+single effect by comparing matched and independent translations of
+the inputs on opposite sides of a cut. Lean verifies the bound for
+every finite choice of input dimensions.
+\end{abstract}
+
+\section{Introduction}
+A joint measurement can have a mixture of product and entangled
+outcomes. For three or more systems, an effect can also be entangled
+within a group of subsystems while factoring across a cut. A count
+that treats these effects as evidence of entanglement among all
+senders would be misleading.
+
+Tavakoli et al.\ \cite[p.~4, Result~2 and Eq.~(10)]{source} bounded
+the score of their communication game when at least $k$ effects are
+fully separable. They asked whether the same bound holds for the
+larger class of biseparable effects. The distinction matters already
+for three senders. For instance, a sum of a positive product across
+$0|12$ and a positive product across $1|02$ is biseparable even when
+the two terms have entangled factors on $12$ and $02$, respectively.
+We will control each summand separately, without a common cut.
+
+\paragraph{The game.}
+We use the scenario in \cite[p.~2, Eqs.~(1)--(3)]{source}, numbering
+the senders from $0$ to $n-1$. Put $D=d^n$ and write $\mathbb Z_d$
+for integers modulo $d$. A play $p=(x,y)$ consists of two independent
+uniform words in $\mathbb Z_d^n$. Sender $i$ receives $(x_i,y_i)$ and
+applies a trace-preserving completely positive map
+$\Phi^i_{x_i,y_i}$ to its share of a density operator $\rho$. Its
+message space is $\mathbb C^d$. The receiver measures
+\[
+  \sigma_p=\Big(\bigotimes_{i=0}^{n-1}\Phi^i_{x_i,y_i}\Big)(\rho)
+\]
+with a positive operator-valued measure $(M_b)_{b\in\mathbb Z_d^n}$,
+so $M_b\geq 0$ and $\sum_b M_b=I$. The receiver wins on output
+\[
+ C(p)=\Big(\sum_i x_i,\,y_1-y_0,\ldots,y_{n-1}-y_0\Big).
+\]
+The winning probability is
+\[
+ \mathcal A_{n,d}=\frac{1}{D^2}\sum_p\operatorname{tr}(\sigma_p M_{C(p)}).
+\]
+Each set $\mathcal P_b=\{p:C(p)=b\}$
+has size $D$. One may choose $y_0$ and all but one of the $x_i$
+freely.
+
+\section{Main result}
+A positive operator is \emph{biseparable} if it is a finite sum of
+terms $P_S\otimes Q_{S^c}$ with positive factors and
+$\varnothing\ne S\subsetneq\{0,\ldots,n-1\}$. We restore each factor
+to its original tensor positions. A zero effect is allowed. We call
+an effect outside this cone genuinely multipartite entangled.
+
+\begin{theorem}\label{thm:main}
+Let $n,d\geq 2$ be integers and $0\leq k\leq D$ an integer. With
+arbitrary positive finite local input dimensions and any shared state
+and encodings as above, if at least $k$ of the $D$ effects are
+biseparable, then
+\begin{equation}\label{eq:bound}
+ \mathcal A_{n,d}\leq\frac{D-k+k/d}{D}.
+\end{equation}
+Consequently a strictly greater score certifies at least $D-k+1$
+genuinely multipartite entangled effects.
+\end{theorem}
+
+For a positive operator $M$ and a label $b$, define
+\[
+ f_M(p)=\operatorname{tr}(\sigma_p M),\qquad
+ W_b(M)=\sum_{p\in\mathcal P_b}f_M(p),\qquad
+ R(M)=\sum_p f_M(p).
+\]
+The central estimate will be
+\begin{equation}\label{eq:linear}
+ 2d\,W_b(M)\leq D\operatorname{tr}M+R(M)
+ \qquad\text{for every biseparable }M .
+\end{equation}
+Both terms on the right have a known total over the measurement.
+Moreover, all three quantities are linear in $M$, so the factors in a
+decomposition need no individual normalization.
+
+\subsection{An operator inequality}
+\begin{lemma}\label{lem:op}
+Let two finite families on a common finite-dimensional Hilbert space
+satisfy
+\[
+ 0\leq F_z\leq aI,\qquad 0\leq G_z\leq cI,\qquad
+ F_zG_w=G_wF_z\quad\text{for all }z,w,
+\]
+where $a,c\geq 0$. Set $A=\sum_z F_z$, $B=\sum_z G_z$ and
+$H=\sum_z F_zG_z$. Then $2dH\leq d^2acI+AB$.
+\end{lemma}
+
+\begin{proof}
+Opposite-side commutation gives $AB\geq0$ and $0\leq H\leq cA$.
+For $c=0$ the claim follows at once. Otherwise, expand
+$\|dcF_zv-G_zw\|^2\geq0$, apply $F_z^2\leq aF_z$ and
+$G_z^2\leq cG_z$, and divide by $c$. Summing over $z$ yields
+\begin{equation}\label{eq:young}
+ 2d\,\operatorname{Re}\langle v,Hw\rangle
+ \leq d^2ac\langle v,Av\rangle+\langle w,Bw\rangle .
+\end{equation}
+Take a unit eigenvector $v$ of the Hermitian operator
+$L=d^2acI+AB-2dH$ with eigenvalue $\lambda$.
+Choosing $w=Av$ in \eqref{eq:young} gives
+\[
+ 0\leq d^2ac\langle v,Av\rangle+\langle Av,BAv\rangle
+          -2d\,\operatorname{Re}\langle v,HAv\rangle
+   =\operatorname{Re}\langle Lv,Av\rangle
+   =\lambda\langle v,Av\rangle .
+\]
+If $\langle v,Av\rangle>0$, then $\lambda\geq0$. If it vanishes,
+$\langle v,Hv\rangle=0$ by $H\leq cA$, and
+$\lambda=d^2ac+\langle v,ABv\rangle\geq0$. This covers every
+eigenvalue without requiring the $F_z$ to commute among themselves
+or the $G_z$ to do so.
+\end{proof}
+
+\subsection{Translating a winning play}
+\begin{lemma}\label{lem:cut}
+For any nontrivial cut $S|T$ and any $P,Q\geq0$ on the respective
+output spaces, \eqref{eq:linear} holds for $M=P\otimes Q$.
+\end{lemma}
+
+\begin{proof}
+Fix $i\in S$ and $j\in T$. For $z=(u,v)$ and $w=(u',v')$ in
+$\mathbb Z_d^2$ let $p[z,w]$ be the play obtained from $p$ by changing
+\[
+ x_i\mapsto x_i+u,\qquad x_j\mapsto x_j-u',\qquad
+ y_\ell\mapsto
+ \begin{cases} y_\ell+v&\ell\in S,\\ y_\ell+v'&\ell\in T.\end{cases}
+\]
+Write $\Phi_S(z)$ and $\Phi_T(w)$ for the products of the local
+channels on the two sides at these inputs. The play $p$ is fixed in
+this notation. On the input space form the trace adjoints
+\[
+ F_z=\Phi_S(z)^*(P)\otimes I_T,\qquad
+ G_w=I_S\otimes\Phi_T(w)^*(Q).
+\]
+They commute across the cut. The adjoints are positive and unital,
+so the scalar bounds of Lemma~\ref{lem:op} hold for $a=\operatorname{tr}P$ and
+$c=\operatorname{tr}Q$. Since
+$\operatorname{tr}(\rho F_zG_w)=f_M(p[z,w])$, taking the expectation
+of Lemma~\ref{lem:op} in $\rho$ gives
+\begin{equation}\label{eq:mix}
+ 2d\sum_z f_M(p[z,z])\leq d^2\operatorname{tr}M+
+                 \sum_{z,w} f_M(p[z,w]).
+\end{equation}
+
+Now sum over $p\in\mathcal P_b$. For each fixed $z$, the map
+$p\mapsto p[z,z]$ permutes $\mathcal P_b$, with inverse given by the
+negative translation. Thus the left side totals $2d^3 W_b(M)$.
+
+For each fixed $z$, the map $(p,w)\mapsto p[z,w]$ from
+$\mathcal P_b\times\mathbb Z_d^2$ into all plays is injective.
+Indeed, put $\delta_0=0$ and $\delta_\ell=b_\ell$ for $\ell\ne0$.
+Writing $(\tilde x,\tilde y)=p[z,w]$, we have
+\[
+ \sum_\ell\tilde x_\ell=b_0+u-u',\qquad
+ \tilde y_j-\tilde y_i=\delta_j-\delta_i+v'-v .
+\]
+These recover $u'$ and $v'$, after which all translations can be
+undone. No division modulo $d$ is needed. By positivity the sum over
+$(p,w)$ is at most $R(M)$. There are $d^2$ choices of $z$, so the
+right side of \eqref{eq:mix} totals at most
+$d^2(D\operatorname{tr}M+R(M))$. Division by $d^2$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Sum Lemma~\ref{lem:cut} over the terms of a biseparable decomposition
+to obtain \eqref{eq:linear}. For any other effect $M=M_b$, use
+\[
+ W_b(M)\leq D,\qquad W_b(M)\leq D\operatorname{tr} M,\qquad W_b(M)\leq R(M).
+\]
+The first two follow from $M\leq I$ and
+$M\leq(\operatorname{tr} M)I$, respectively. The last uses
+$f_M\geq0$. Weight these three inequalities by $2(d-1),1,1$ to get
+\[
+ 2d\, W_b(M)\leq D\operatorname{tr} M + R(M)+2(d-1)D .
+\]
+At most $D-k$ labels incur the extra term. Completeness gives
+$\sum_b\operatorname{tr}M_b=D$ and $\sum_b R(M_b)=D^2$. Therefore
+\[
+ 2dD^2\mathcal A_{n,d}=2d\sum_b W_b(M_b)
+ \leq 2D^2+2(d-1)D(D-k).
+\]
+Division proves \eqref{eq:bound}. If the score is larger, at most
+$k-1$ effects can be biseparable.
+\end{proof}
+
+\paragraph{Endpoints and equality.}
+For $k=0$ the bound is $1$, attained by the generalized GHZ state,
+local Weyl operators and GHZ basis measurement of
+\cite[pp.~2--3, Eqs.~(5)--(7)]{source}. For $k=D$, each sender can
+send the basis state labelled by $y_i$. The receiver outputs the
+differences exactly and sets the first coordinate to zero.
+The corresponding effects are sums of product basis projectors or
+zero. The independent sum of the $x_i$ is uniform, giving $1/d$.
+
+For intermediate $k$, equality requires exactly $k$ biseparable
+effects, since the bound strictly decreases with $k$. Every remaining
+effect must meet all three elementary inequalities with equality,
+because all three weights are positive. In particular its trace is
+one, and it occurs with certainty on its own winning plays and never
+on other plays. Each biseparable effect must attain equality in
+\eqref{eq:linear}. These requirements also suffice by the same sum.
+Appendix~C of \cite{source} discusses bipartite examples with $k$
+a multiple of $d$. The bound alone does not settle attainability for
+all $n,d,k$.
+
+\paragraph{Trace-class inputs.}
+For a trace-class state on general Hilbert spaces, let $E_j$ be a
+product of finite-dimensional local projections approximating each
+positive-weight eigenvector in norm. Approximate the first $j$ such
+vectors (or all if fewer) within $1/j$ by finite sums of elementary
+tensors and retain the local factors. Spectral truncation and
+contractivity of compression on the tail give
+$\|\rho-E_j\rho E_j\|_1\to0$. Normalize the nonzero compressions and
+precompose each channel with the local isometric inclusion. Each
+winning probability changes by at most the trace-norm error of the
+normalized approximation, since the pulled-back effect lies between
+zero and the identity. Thus the finite bound passes to the limit.
+
+\section{Verification and contributions}
+The \href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/blob/163c72c86e43a236abc893e584dff7daa8d21479/lean/targets/proposition/Target.lean}{frozen statement}
+allows arbitrary finite input dimensions, finite Kraus families and
+a cut per summand. In the
+\href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/tree/aa18dea655983b540b62b09b1d4b65f268f9672c/lean/proofs/proposition/Modules}{Lean sources},
+\texttt{TM.diagonal\_bound} proves Lemma~\ref{lem:op}.
+\texttt{Coupling}, \texttt{Fibers} and \texttt{Average} handle the
+translations. \texttt{Score}, \texttt{Total} and \texttt{Frozen}
+give the sum and the specialization used by the
+\href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/blob/aa18dea655983b540b62b09b1d4b65f268f9672c/lean/proofs/proposition/Solution.lean}{final theorem}
+\texttt{wishpool\_solution : wishpool\_target\_prop}.
+
+The \href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/releases/tag/paper-proof-pr-2-aa18dea655983b540b62b09b1d4b65f268f9672c}{receipt}
+for \cite{formal} records Lean and NanoDa acceptance with Lean 4.35.0
+and Mathlib \texttt{56a005855ea1}. The only axioms are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The formal check covers the finite inequality. The equality analysis,
+trace-class extension and interpretation are written arguments.
+
+\paragraph{Methods and authorship.}
+Haobo Ma used Codex (GPT-6) through Lean4Human to select the problem,
+check the source, derive the proof, write and recompile the Lean
+files and draft this note. The agent automated these steps using
+Lean4Human Auto, Prove and PR Paper 2.18.9. Tavakoli et al.\ supplied
+the game, the fully separable bound \cite[Appendix~B]{source} and the
+question.
+
+The Omega Institute's research workflow used the same agent to verify
+the operator inequality, the modular injection and the count for
+varying cuts. This was one joint proof. The Omega Institute is a
+project of ChronoAI Pte. Ltd., Singapore, without separate legal
+personality. Lean4Human provided the registry and checks. Acceptance
+confers no general endorsement or guarantee of priority.
+
+\paragraph{Corrections.}
+The authors share academic responsibility. Haobo Ma (GitHub
+\href{https://github.com/ElonSG}{ElonSG}), submitting and corresponding
+author, confirms the right to submit and takes responsibility for
+fidelity, attribution and corrections via the
+\href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/issues}{topic repository}.
+Lean4Human is authorized to publish this PDF and source on Zenodo
+through its account under CC BY 4.0.
+
+
+\begin{thebibliography}{9}
+\bibitem{source}
+A. Tavakoli, A. A. Abbott, M.-O. Renou, N. Gisin and N. Brunner,
+\emph{Semi-device-independent characterisation of multipartite
+entangled states and measurements}, 2018.
+\href{https://arxiv.org/pdf/1805.00377v1}{arXiv:1805.00377v1}.
+
+\bibitem{formal}
+ElonSG,
+\emph{Biseparable measurement score bound}, Lean4Human topic 77ED,
+\href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/pull/2}{proof contribution 2},
+commit \texttt{aa18dea65598},
+\href{https://github.com/lean4human/L4H-20261212-004445-77ED-BiseparableMeasurementScoreBound/commit/e1b6ed084c3f4f325401117e930b3ee5d3e13467}{merged as
+\texttt{e1b6ed084c3f}} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and ChronoAI Pte. Ltd.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International} (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"Counting genuinely multipartite entangled outcomes in a quantum communication game","abstract":"We answer question I in the Conclusion of Tavakoli, Abbott, Renou, Gisin and Brunner. For n senders of d-dimensional messages, at least k biseparable effects imply a score at most 1 - k(d-1)/d^(n+1). The cut may vary between terms of one effect. A linear bound on the winning contribution follows by comparing matched and independent translations on opposite sides of a cut. Lean verifies the finite-dimensional inequality.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Codex through Lean4Human to select the question, derive the bound for biseparable effects, formalize it, check the proof and prepare this note. Corresponding author for fidelity, attribution and corrections."}],"project_contribution":"Through the same automated research workflow, checked the operator estimate without same-side commutation, verified the modular injection and formalized the count with different cuts in one effect.","ai_use":"Haobo Ma used Codex (GPT-6) with Lean4Human Auto, Prove and PR Paper 2.18.9. The agent automatically selected the topic, checked the source, developed the proof, wrote and recompiled the Lean files, and drafted the manuscript."}
